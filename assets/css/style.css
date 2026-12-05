@@ -264,6 +264,19 @@ a:focus-visible, button:focus-visible {
 .card .tags { margin-top: 16px; }
 .card-peach { background: var(--peach); }
 
+/* Logos (universities, employers) */
+.logo-tile {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 72px; height: 72px; padding: 10px; border-radius: 18px;
+  background: #fff; border: 1px solid var(--line);
+}
+.logo-tile img { width: 100%; height: 100%; object-fit: contain; }
+.logo-wide { width: auto; height: 52px; padding: 15px 20px; }
+.logo-wide img { width: auto; height: 100%; }
+.logo-dark { background: var(--ink); border-color: var(--ink); }
+.edu-card { display: flex; align-items: center; gap: 20px; }
+.xp-logo { margin-bottom: 18px; }
+
 /* ============================================================
    EXPERIENCE
    ============================================================ */
