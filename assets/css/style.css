@@ -546,10 +546,15 @@ img { max-width: 100%; height: auto; display: block; }
   gap: 24px;
 }
 
+.project-card {
+  display: flex;
+  flex-direction: column;
+}
+
 .project-card .terminal-body {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex: 1;
 }
 
 .project-image-wrapper {

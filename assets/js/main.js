@@ -11,9 +11,9 @@
   var typingEl = document.getElementById("typing-text");
   if (typingEl && !reduceMotion) {
     var roles = [
-      "Software Engineer",
-      "CAD Developer",
-      "AI Enthusiast",
+      "a Software Engineer",
+      "a CAD Developer",
+      "an AI Enthusiast",
       "a Physics grad turned software developer"
     ];
     var roleIndex = 0;
