@@ -1,0 +1,26 @@
+---
+title: Page not found
+permalink: /404.html
+sitemap: false
+---
+  <section class="hero">
+    <div class="terminal-window hero-terminal">
+      {% include term-head.html title="bash" %}
+      <div class="terminal-body">
+        <p class="terminal-line"><span class="prompt">$</span> cd <span id="missing-path">this-page</span></p>
+        <h1 class="hero-name">404</h1>
+        <p class="hero-summary">bash: <span id="missing-path-2">this-page</span>: No such file or directory</p>
+        <div class="hero-cta">
+          <a href="/" class="btn btn-primary"><span class="prompt" aria-hidden="true">&gt;</span> cd ~</a>
+          <a href="/projects.html" class="btn btn-outline"><span class="prompt" aria-hidden="true">&gt;</span> view_projects</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var p = decodeURIComponent(window.location.pathname);
+      document.getElementById("missing-path").textContent = p;
+      document.getElementById("missing-path-2").textContent = p;
+    })();
+  </script>
