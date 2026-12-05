@@ -1,16 +1,16 @@
-  <nav class="navbar" id="navbar" aria-label="Main">
-    <div class="nav-container">
-      <a href="/" class="nav-logo">$ shivaye<span class="blink" aria-hidden="true">_</span></a>
+  <header class="site-header" id="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a href="/" class="nav-logo"><span class="nav-mark" aria-hidden="true">SM</span> Shivaye Modi</a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-menu" id="nav-menu">
-        <li><a href="/about.html" class="nav-link{% if page.nav == 'about' %} active" aria-current="page{% endif %}"># about</a></li>
-        <li><a href="/skills.html" class="nav-link{% if page.nav == 'skills' %} active" aria-current="page{% endif %}"># skills</a></li>
-        <li><a href="/experience.html" class="nav-link{% if page.nav == 'experience' %} active" aria-current="page{% endif %}"># experience</a></li>
-        <li><a href="/projects.html" class="nav-link{% if page.nav == 'projects' %} active" aria-current="page{% endif %}"># projects</a></li>
-        <li><a href="/releases.html" class="nav-link{% if page.nav == 'releases' %} active" aria-current="page{% endif %}"># releases</a></li>
-        <li><a href="/contact.html" class="nav-link{% if page.nav == 'contact' %} active" aria-current="page{% endif %}"># contact</a></li>
+        <li><a href="/about.html" class="nav-link{% if page.nav == 'about' %} active" aria-current="page{% endif %}">About</a></li>
+        <li><a href="/skills.html" class="nav-link{% if page.nav == 'skills' %} active" aria-current="page{% endif %}">Skills</a></li>
+        <li><a href="/projects.html" class="nav-link{% if page.nav == 'projects' %} active" aria-current="page{% endif %}">Work</a></li>
+        <li><a href="/experience.html" class="nav-link{% if page.nav == 'experience' %} active" aria-current="page{% endif %}">Experience</a></li>
+        <li><a href="/releases.html" class="nav-link{% if page.nav == 'releases' %} active" aria-current="page{% endif %}">Releases</a></li>
+        <li><a href="/contact.html" class="nav-link nav-cta{% if page.nav == 'contact' %} active" aria-current="page{% endif %}">Say hello</a></li>
       </ul>
-    </div>
-  </nav>
+    </nav>
+  </header>

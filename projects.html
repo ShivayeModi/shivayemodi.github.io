@@ -1,38 +1,15 @@
 ---
-title: Projects
+title: Work
 nav: projects
 description: Projects by Shivaye Modi in automation and image processing.
 ---
-  <section class="section page-section">
-    <div class="container">
-      <h1 class="section-title"><span class="text-muted">#</span> projects</h1>
-      <div class="projects-grid">
-        <article class="terminal-window project-card">
-          {% include term-head.html title="twitter-automation" %}
-          <div class="terminal-body">
-            <div class="project-image-wrapper">
-              <img src="/assets/img/project/twitter.webp" alt="" class="project-image" width="800" height="450" loading="lazy">
-            </div>
-            <h2 class="project-title">Twitter Post Automation</h2>
-            <p class="project-desc">A bot that encourages #100DaysOfCode posters and shares tech memes with captions written by Gemini Pro. Python, Tweepy, GitHub Actions.</p>
-            <div class="project-links">
-              <a href="/projects/twitteranalysis.html" class="btn btn-small"><span class="prompt" aria-hidden="true">&gt;</span> details</a>
-            </div>
-          </div>
-        </article>
-        <article class="terminal-window project-card">
-          {% include term-head.html title="image-processing" %}
-          <div class="terminal-body">
-            <div class="project-image-wrapper">
-              <img src="/assets/img/project/iras.webp" alt="" class="project-image" width="800" height="450" loading="lazy">
-            </div>
-            <h2 class="project-title">Image Processing Project</h2>
-            <p class="project-desc">Measured the rotation speed of 180 densely packed rings from video using cross-correlation. Python, OpenCV, NumPy, SciPy.</p>
-            <div class="project-links">
-              <a href="/projects/iras.html" class="btn btn-small"><span class="prompt" aria-hidden="true">&gt;</span> details</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Things I've built<span class="accent">.</span></h1>
+      <p>Personal and academic projects, with the code on GitHub.</p>
+    </header>
+  </div>
+
+  <section class="wrap section section-tight">
+{% include work-list.html %}
   </section>
