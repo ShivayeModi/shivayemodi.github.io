@@ -1,0 +1,37 @@
+title: Shivaye Modi
+tagline: Software Developer
+description: >-
+  Portfolio of Shivaye Modi, a software developer building .NET/WPF desktop
+  tools and cloud automation for CAD workflows, with a background in physics,
+  machine learning and computer vision.
+url: https://shivayemodi.github.io
+lang: en
+author: Shivaye Modi
+
+twitter:
+  card: summary_large_image
+
+social:
+  name: Shivaye Modi
+  links:
+    - https://www.linkedin.com/in/shivaye-modi-44a3631b2
+    - https://github.com/ShivayeModi
+
+google_analytics: G-LYPQ3Q5D1C
+resume_url: https://drive.google.com/file/d/1bQAeHXa3nd88DLkQYo_QGOXFUhZO_8Bk/view?usp=sharing
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+      image: /assets/img/og-card.png
+
+exclude:
+  - README.md
+  - LICENSE
+  - website_images

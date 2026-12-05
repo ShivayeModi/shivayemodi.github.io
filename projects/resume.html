@@ -1,77 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resume Section Classifier - Shivaye Modi</title>
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css">
-</head>
-<body>
-
-  <div class="scanlines"></div>
-
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="../index.html" class="nav-logo">$ shivaye<span class="blink">_</span></a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-menu" id="nav-menu">
-        <li><a href="../about.html" class="nav-link"># about</a></li>
-        <li><a href="../skills.html" class="nav-link"># skills</a></li>
-        <li><a href="../experience.html" class="nav-link"># experience</a></li>
-        <li><a href="../projects.html" class="nav-link active"># projects</a></li>
-        <li><a href="../contact.html" class="nav-link"># contact</a></li>
-      </ul>
-    </div>
-  </nav>
-
+---
+title: Resume Section Classifier
+nav: projects
+description: A machine learning model that detects section headings such as experience, skills and projects in resumes.
+---
   <section class="section page-section">
     <div class="container">
-      <a href="../projects.html" class="btn btn-small" style="margin-bottom: 24px;"><span class="prompt"><</span> back_to_projects</a>
+      <a href="/projects.html" class="btn btn-small back-link"><span class="prompt" aria-hidden="true">&lt;</span> back_to_projects</a>
 
-      <div class="terminal-window">
-        <div class="terminal-header">
-          <div class="terminal-dots">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-          </div>
-          <span class="terminal-title">resume-classifier.readme</span>
-        </div>
-        <div class="terminal-body">
-          <h2 style="color: var(--accent); margin-bottom: 16px;">Resume Section Classifier</h2>
+      <article class="terminal-window">
+        {% include term-head.html title="resume-classifier.readme" %}
+        <div class="terminal-body readme">
+          <h1 class="readme-title">Resume Section Classifier</h1>
 
           <p class="terminal-line"><span class="prompt">$</span> cat tech_stack.txt</p>
-          <div class="skill-tags" style="margin: 8px 0 20px;">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">scikit-learn</span>
-            <span class="skill-tag">NumPy</span>
-            <span class="skill-tag">Pandas</span>
-          </div>
+          <ul class="skill-tags">
+            <li class="skill-tag">Python</li>
+            <li class="skill-tag">scikit-learn</li>
+            <li class="skill-tag">NumPy</li>
+            <li class="skill-tag">Pandas</li>
+          </ul>
 
           <p class="terminal-line"><span class="prompt">$</span> cat description.txt</p>
-          <p style="margin: 8px 0 12px; color: var(--text-secondary);">Given the Resume of a person, detect the section words such as experience, skills, projects, etc. Implemented different machine learning algorithms to get the desired output.</p>
+          <p>Given the Resume of a person, detect the section words such as experience, skills, projects, etc. Implemented different machine learning algorithms to get the desired output.</p>
 
           <p class="terminal-line"><span class="prompt">$</span> ls links/</p>
-          <div style="margin-top: 8px;">
-            <a href="https://github.com/rajaprerak/ResumeSectionClassifier" target="_blank" class="contact-link"><span class="prompt">></span> github_repo</a>
-          </div>
+          <a href="https://github.com/rajaprerak/ResumeSectionClassifier" target="_blank" rel="noopener noreferrer" class="contact-link"><span class="prompt" aria-hidden="true">&gt;</span> github_repo</a>
         </div>
-      </div>
+      </article>
     </div>
   </section>
-
-  <script>
-    var navToggle = document.getElementById("nav-toggle");
-    var navMenu = document.getElementById("nav-menu");
-    if (navToggle && navMenu) {
-      navToggle.addEventListener("click", function() { navMenu.classList.toggle("active"); });
-    }
-  </script>
-</body>
-</html>
