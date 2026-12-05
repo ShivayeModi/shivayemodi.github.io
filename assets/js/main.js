@@ -1,76 +1,42 @@
-/* ============================================================
-   TERMINAL THEME - shared page script
-   ============================================================ */
-
+/* Shared page script: header shadow on scroll, mobile menu. */
 (function () {
   "use strict";
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // ---- Typing animation (home page only) ----
-  var typingEl = document.getElementById("typing-text");
-  if (typingEl && !reduceMotion) {
-    var roles = [
-      "a Software Engineer",
-      "a CAD Developer",
-      "an AI Enthusiast",
-      "a Physics grad turned software developer"
-    ];
-    var roleIndex = 0;
-    var charIndex = roles[0].length;
-    var isDeleting = true;
-
-    var typeRole = function () {
-      var current = roles[roleIndex];
-      charIndex += isDeleting ? -1 : 1;
-      typingEl.textContent = current.substring(0, charIndex);
-
-      var delay = isDeleting ? 40 : 80;
-      if (!isDeleting && charIndex === current.length) {
-        delay = 2000;
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        delay = 400;
-      }
-      setTimeout(typeRole, delay);
-    };
-
-    setTimeout(typeRole, 2000);
-  }
-
-  // ---- Navbar shadow on scroll ----
-  var navbar = document.getElementById("navbar");
-  if (navbar) {
+  var header = document.getElementById("site-header");
+  if (header) {
     var onScroll = function () {
-      navbar.classList.toggle("scrolled", window.scrollY > 50);
+      header.classList.toggle("scrolled", window.scrollY > 8);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
 
-  // ---- Mobile menu ----
-  var navToggle = document.getElementById("nav-toggle");
-  var navMenu = document.getElementById("nav-menu");
-  if (navToggle && navMenu) {
+  var toggle = document.getElementById("nav-toggle");
+  var menu = document.getElementById("nav-menu");
+  if (toggle && menu) {
     var setOpen = function (open) {
-      navMenu.classList.toggle("active", open);
-      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      menu.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
     };
 
-    navToggle.addEventListener("click", function () {
-      setOpen(navToggle.getAttribute("aria-expanded") !== "true");
+    toggle.addEventListener("click", function () {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
     });
 
-    navMenu.addEventListener("click", function (e) {
+    menu.addEventListener("click", function (e) {
       if (e.target.closest("a")) setOpen(false);
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && navMenu.classList.contains("active")) {
+      if (e.key === "Escape" && menu.classList.contains("open")) {
         setOpen(false);
-        navToggle.focus();
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener("click", function (e) {
+      if (menu.classList.contains("open") && !menu.contains(e.target) && !toggle.contains(e.target)) {
+        setOpen(false);
       }
     });
   }
