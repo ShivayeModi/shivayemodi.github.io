@@ -99,6 +99,7 @@ a:focus-visible, button:focus-visible {
   font-size: 14px; font-weight: 700; line-height: 1;
   padding: 8px 13px; border-radius: 999px;
 }
+.tags-spaced { margin-top: 20px; }
 .tags-lav .tag { background: var(--lav-2); color: #3b3670; }
 
 /* ============================================================
