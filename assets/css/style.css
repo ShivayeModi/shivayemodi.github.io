@@ -91,6 +91,7 @@ a:focus-visible, button:focus-visible {
 .btn-white:hover { background: var(--lav-2); color: var(--ink); }
 .btn-accent { background: var(--accent); color: #fff; }
 .btn-accent:hover { background: var(--accent-hover); color: #fff; }
+.btn .icon { flex: none; }
 .btn-small { min-height: 44px; padding: 0 18px; font-size: 15px; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
