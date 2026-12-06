@@ -50,7 +50,7 @@
   var REVEAL = [
     ".does-item", ".section-head", "section > .section-title", ".work-list > li",
     ".xp-row", ".card-grid > li", ".stats", ".release-row", ".tags-spaced",
-    ".steps > li", ".split > *", ".chart", ".detail-note", ".detail-section .prose"
+    ".steps > li", ".split > *", ".chart", ".posts > figure", ".detail-note", ".detail-section .prose"
   ].join(",");
 
   var below = function (el) { return el.getBoundingClientRect().top > window.innerHeight; };

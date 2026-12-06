@@ -1,19 +1,71 @@
 ---
 title: Twitter Post Automation
 nav: projects
-description: A Python bot that encourages #100DaysOfCode posters and shares tech memes with Gemini-written captions.
+description: A Python bot that posted tech memes with Gemini-written captions, shared programming tips and cheered on #100DaysOfCode learners, on a schedule in GitHub Actions.
 ---
-  <article class="wrap">
-    <a href="/projects.html" class="back-link"><span aria-hidden="true">←</span> All work</a>
-    <header class="detail-head">
-      <h1>Twitter Post Automation</h1>
-      <ul class="tags"><li class="tag">Python</li><li class="tag">Tweepy</li><li class="tag">RESTful API</li><li class="tag">CI/CD</li><li class="tag">GitHub Actions</li></ul>
-    </header>
-    <img src="/assets/img/project/twitter.webp" alt="" class="detail-image" width="800" height="450">
-    <div class="prose">
-      <p>The goal of the project was to increase user engagement on my personal Twitter account.</p>
-      <p>Performed query for tweets related to the "100DaysOfCode" hashtag, retrieved the details of the users and replied with a random encouraging quote to maintain their coding streak.</p>
-      <p>Implemented the functionality to extract random tech-meme images using JokeAPI and post as tweets. Used Google's API for Gemini Pro LLM to auto-create the post's caption from the image.</p>
-      <a href="https://github.com/ShivayeModi/TweepyAutomation" target="_blank" rel="noopener noreferrer" class="btn btn-dark">{% include icon-github.html %} View on GitHub</a>
+  <article>
+    <div class="wrap">
+      <a href="/projects.html" class="back-link"><span aria-hidden="true">←</span> All work</a>
+      <header class="detail-head">
+        <h1>Twitter Post Automation</h1>
+        <p class="detail-lead">A Python bot that kept my developer Twitter account active: it captioned tech memes with Google Gemini, wrote short programming tips, and cheered on people tweeting their #100DaysOfCode streak.</p>
+        <ul class="tags"><li class="tag">Python</li><li class="tag">Tweepy</li><li class="tag">Twitter API</li><li class="tag">Google Gemini</li><li class="tag">GitHub Actions</li></ul>
+      </header>
     </div>
+
+    <section class="wrap detail-section">
+      <h2>What it posted</h2>
+      <p class="detail-note">Real posts from the bot. Gemini looked at each meme and wrote its caption, and wrote the tips from a prompt template.</p>
+      <div class="posts">
+        <figure>
+          <img src="/assets/img/project/twitter/meme-agile.webp" alt="Tweet: 'This is how you gather requirements in an Agile environment', with a three-panel office comic about user stories" width="492" height="412" loading="lazy">
+          <figcaption>A meme post, captioned by Gemini from the comic.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/img/project/twitter/tip-swift.webp" alt="Tweet: a Swift tip on using zip() to combine two arrays, with a short code example" width="607" height="288" loading="lazy">
+          <figcaption>A Swift tip, written by Gemini.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/img/project/twitter/meme-task-manager.webp" alt="Tweet: 'Task Manager when a program stops responding', with a film-scene meme over a frozen Task Manager window" width="497" height="657" loading="lazy">
+          <figcaption>Another meme post. The hashtags help it reach #100DaysOfCode readers.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/img/project/twitter/tip-sql.webp" alt="Tweet: an SQL tip showing a query with a subquery on customers in New York" width="493" height="177" loading="lazy">
+          <figcaption>An SQL tip, from the same prompt template.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap detail-section">
+      <h2>How it works</h2>
+      <ol class="steps steps-text">
+        <li class="step">
+          <h3>Meme posts</h3>
+          <p>Downloads a random programming meme, asks Gemini's vision model for a short caption, and tweets the image with hashtags.</p>
+        </li>
+        <li class="step">
+          <h3>Tech tips</h3>
+          <p>Fills a prompt template with a language or tool (Python, Swift, SQL, Git, OpenCV and more), and has Gemini write a tweet-sized tip.</p>
+        </li>
+        <li class="step">
+          <h3>#100DaysOfCode cheers</h3>
+          <p>Searches for recent #100DaysOfCode tweets, posts a programming joke from JokeAPI, and replies to a learner with an encouraging quote.</p>
+        </li>
+        <li class="step">
+          <h3>On a schedule</h3>
+          <p>A GitHub Actions workflow ran the bot every 8 hours, with the API keys kept as repository secrets.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap detail-section">
+      <h2>Why it is archived</h2>
+      <div class="prose">
+        <p>The bot was built on the free Twitter API. In 2023 free access was cut to posting only, which broke the search behind the #100DaysOfCode replies, and X now charges for every post and read. The Gemini models and library it used have also been retired.</p>
+        <p>So the schedule is switched off, and the code stays up as a reference for a modular Python bot that combines a social API, generative AI and scheduled CI.</p>
+        <div class="detail-actions">
+          <a href="https://github.com/ShivayeModi/TweepyAutomation" target="_blank" rel="noopener noreferrer" class="btn btn-dark">{% include icon-github.html %} View on GitHub</a>
+        </div>
+      </div>
+    </section>
   </article>
