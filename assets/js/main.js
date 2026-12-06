@@ -40,4 +40,65 @@
       }
     });
   }
+
+  /* Gentle motion: blocks below the first screen fade up once as they come
+     into view, and plain numbers count up once. Skipped entirely when the
+     visitor asks for reduced motion or the browser lacks IntersectionObserver. */
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) return;
+
+  var REVEAL = [
+    ".does-item", ".section-head", "section > .section-title", ".work-list > li",
+    ".xp-row", ".card-grid > li", ".stats", ".release-row", ".tags-spaced",
+    ".steps > li", ".split > *", ".chart", ".detail-note", ".detail-section .prose"
+  ].join(",");
+
+  var below = function (el) { return el.getBoundingClientRect().top > window.innerHeight; };
+
+  var revealObserver = new IntersectionObserver(function (entries) {
+    var shown = entries.filter(function (e) { return e.isIntersecting; });
+    shown.forEach(function (e, i) {
+      e.target.style.setProperty("--delay", Math.min(i * 0.06, 0.24) + "s");
+      e.target.classList.add("in");
+      revealObserver.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+
+  // Only hide what the visitor hasn't seen yet, so nothing on screen blinks.
+  Array.prototype.forEach.call(document.querySelectorAll(REVEAL), function (el) {
+    if (!below(el) || el.parentElement.closest(".reveal")) return;
+    el.classList.add("reveal");
+    revealObserver.observe(el);
+  });
+
+  // Count up numbers like 80%, 175, 3,969 or 637k. Others (<1s, Now) stay as they are.
+  var countUp = function (el) {
+    var m = el.textContent.trim().match(/^(\d{1,3}(?:,\d{3})*|\d+)(%|k)?$/);
+    if (!m) return;
+    var target = parseInt(m[1].replace(/,/g, ""), 10);
+    var suffix = m[2] || "";
+    var final = el.textContent;
+    var start = null;
+    el.setAttribute("aria-label", final.trim());
+    var tick = function (now) {
+      if (start === null) start = now;
+      var t = Math.min((now - start) / 1000, 1);
+      var v = Math.round(target * (1 - Math.pow(1 - t, 3)));
+      el.textContent = t < 1 ? v.toLocaleString("en-US") + suffix : final;
+      if (t < 1) window.requestAnimationFrame(tick);
+    };
+    window.requestAnimationFrame(tick);
+  };
+
+  var countObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      countUp(e.target);
+      countObserver.unobserve(e.target);
+    });
+  }, { threshold: 0.6 });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".stat-value"), function (el) {
+    countObserver.observe(el);
+  });
 })();
