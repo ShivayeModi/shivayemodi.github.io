@@ -5,21 +5,21 @@
    ============================================================ */
 
 :root {
-  --ink: #1c1a33;
-  --ink-2: #4a4766;
-  --muted: #625f80;
-  --line: #e6e4f2;
+  --ink: #14291f;
+  --ink-2: #3d5247;
+  --muted: #56695e;
+  --line: #e1ebe4;
   --bg: #ffffff;
-  --accent: #c2410c;
-  --accent-hover: #9a3412;
-  --accent-bright: #fb923c;
-  --peach: #fff1e6;
-  --peach-2: #ffd8bf;
-  --peach-ink: #7c2d12;
-  --lav: #f7f6ff;
-  --lav-2: #f3f1ff;
-  --lav-3: #e0dcff;
-  --on-dark: #d6d3ea;
+  --accent: #2d6a4f;
+  --accent-hover: #1b4332;
+  --accent-bright: #74c69d;
+  --peach: #edf6f0;
+  --peach-2: #cde6d6;
+  --peach-ink: #1b4332;
+  --lav: #f6faf7;
+  --lav-2: #eef5f0;
+  --lav-3: #d5e6da;
+  --on-dark: #cfdcd4;
   --radius: 20px;
   --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
@@ -84,7 +84,7 @@ a:focus-visible, button:focus-visible {
 }
 .btn:hover { transform: translateY(-2px); }
 .btn-dark { background: var(--ink); color: #fff; }
-.btn-dark:hover { background: #2e2a52; color: #fff; }
+.btn-dark:hover { background: #234235; color: #fff; }
 .btn-soft { background: var(--lav-2); color: var(--ink); }
 .btn-soft:hover { background: var(--lav-3); color: var(--ink); }
 .btn-white { background: #fff; color: var(--ink); }
@@ -101,7 +101,7 @@ a:focus-visible, button:focus-visible {
   padding: 8px 13px; border-radius: 999px;
 }
 .tags-spaced { margin-top: 20px; }
-.tags-lav .tag { background: var(--lav-2); color: #3b3670; }
+.tags-lav .tag { background: var(--lav-2); color: #2d4a3b; }
 
 /* ============================================================
    NAV
@@ -153,7 +153,7 @@ a:focus-visible, button:focus-visible {
     position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 4px;
     padding: 12px 20px 20px; background: #fff;
-    box-shadow: 0 16px 32px -16px rgba(28, 26, 51, .25);
+    box-shadow: 0 16px 32px -16px rgba(20, 41, 31, .25);
     visibility: hidden; opacity: 0; transform: translateY(-8px);
     transition: opacity .2s, transform .2s, visibility .2s;
   }
@@ -363,7 +363,7 @@ a:focus-visible, button:focus-visible {
 .footer-inner { padding-block: 80px 48px; }
 .footer-title { font-size: clamp(48px, 7vw, 68px); letter-spacing: -0.03em; line-height: 1; margin-bottom: 28px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 56px; }
-.footer-copy { color: #6b4a3a; font-size: 14px; }
+.footer-copy { color: #4f5e55; font-size: 14px; }
 
 /* ============================================================
    SMALL SCREENS, MOTION
