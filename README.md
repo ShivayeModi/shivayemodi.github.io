@@ -32,6 +32,10 @@ jekyll serve
 
 and open http://localhost:4000.
 
+## Build check
+
+`.github/workflows/build-check.yml` runs on every pull request and every push to `main`. It builds the site with the same builder GitHub Pages uses, then runs [html-proofer](https://github.com/gjtorikian/html-proofer) on the output to catch broken internal links, missing images and missing scripts. External links are not checked, since sites like LinkedIn block automated requests.
+
 ## Add a page
 
 Create `name.html` with front matter, and add a link in `_includes/nav.html` if it belongs in the menu:

@@ -1,0 +1,40 @@
+# Builds the site the same way GitHub Pages does, then checks every
+# internal link, image and script in the output. Runs on each pull
+# request and on pushes to main.
+name: Build check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with Jekyll (same builder as GitHub Pages)
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Install html-proofer
+        run: gem install html-proofer -v "~> 5.0" --no-document
+
+      # External links are skipped: sites like LinkedIn block automated
+      # requests, which would fail the check for no real reason.
+      - name: Check links, images and scripts
+        run: >
+          htmlproofer ./_site
+          --disable-external
+          --checks Links,Images,Scripts
