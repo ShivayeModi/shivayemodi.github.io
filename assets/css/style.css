@@ -264,6 +264,8 @@ a:focus-visible, button:focus-visible {
 .card p { color: var(--ink-2); }
 .card .tags { margin-top: 16px; }
 .card-peach { background: var(--peach); }
+.card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+.card-head h2 { margin-bottom: 0; }
 
 /* Logos (universities, employers) */
 .logo-tile {
