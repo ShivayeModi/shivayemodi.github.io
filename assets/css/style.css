@@ -276,6 +276,8 @@ a:focus-visible, button:focus-visible {
 .logo-wide img { width: auto; height: 100%; }
 .logo-dark { background: var(--ink); border-color: var(--ink); }
 .edu-card { display: flex; align-items: center; gap: 20px; }
+.edu-years { color: var(--muted); font-size: 15px; font-weight: 600; margin-top: 2px; }
+.xp-more { margin-top: 16px; }
 .xp-logo { margin-bottom: 18px; }
 
 /* ============================================================
