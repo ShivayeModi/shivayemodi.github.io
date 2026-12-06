@@ -1,25 +1,25 @@
 /* ============================================================
-   WARM & BOLD THEME - Shivaye Modi Portfolio
-   Big confident type, rounded shapes, indigo ink, burnt-orange
-   accent, soft peach and lavender grounds.
+   NATURAL GREEN THEME - Shivaye Modi Portfolio
+   Big confident type, rounded shapes, dark olive ink, leaf-green
+   accent, soft green and warm off-white grounds.
    ============================================================ */
 
 :root {
-  --ink: #14291f;
-  --ink-2: #3d5247;
-  --muted: #56695e;
-  --line: #e1ebe4;
+  --ink: #22281a;
+  --ink-2: #4e5445;
+  --muted: #676f5d;
+  --line: #e9ebe5;
   --bg: #ffffff;
-  --accent: #2d6a4f;
-  --accent-hover: #1b4332;
-  --accent-bright: #74c69d;
-  --peach: #edf6f0;
-  --peach-2: #cde6d6;
-  --peach-ink: #1b4332;
-  --lav: #f6faf7;
-  --lav-2: #eef5f0;
-  --lav-3: #d5e6da;
-  --on-dark: #cfdcd4;
+  --accent: #3f7731;
+  --accent-hover: #2c5322;
+  --accent-bright: #8bcc7b;
+  --peach: #eff7ed;
+  --peach-2: #d3eacd;
+  --peach-ink: #284c1f;
+  --lav: #f9faf7;
+  --lav-2: #f4f6f1;
+  --lav-3: #e1e7da;
+  --on-dark: #d9dcd5;
   --radius: 20px;
   --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
@@ -84,7 +84,7 @@ a:focus-visible, button:focus-visible {
 }
 .btn:hover { transform: translateY(-2px); }
 .btn-dark { background: var(--ink); color: #fff; }
-.btn-dark:hover { background: #234235; color: #fff; }
+.btn-dark:hover { background: #37412a; color: #fff; }
 .btn-soft { background: var(--lav-2); color: var(--ink); }
 .btn-soft:hover { background: var(--lav-3); color: var(--ink); }
 .btn-white { background: #fff; color: var(--ink); }
@@ -101,7 +101,7 @@ a:focus-visible, button:focus-visible {
   padding: 8px 13px; border-radius: 999px;
 }
 .tags-spaced { margin-top: 20px; }
-.tags-lav .tag { background: var(--lav-2); color: #2d4a3b; }
+.tags-lav .tag { background: var(--lav-2); color: #444b3a; }
 
 /* ============================================================
    NAV
@@ -153,7 +153,7 @@ a:focus-visible, button:focus-visible {
     position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 4px;
     padding: 12px 20px 20px; background: #fff;
-    box-shadow: 0 16px 32px -16px rgba(20, 41, 31, .25);
+    box-shadow: 0 16px 32px -16px rgba(34, 40, 26, .25);
     visibility: hidden; opacity: 0; transform: translateY(-8px);
     transition: opacity .2s, transform .2s, visibility .2s;
   }
@@ -363,7 +363,7 @@ a:focus-visible, button:focus-visible {
 .footer-inner { padding-block: 80px 48px; }
 .footer-title { font-size: clamp(48px, 7vw, 68px); letter-spacing: -0.03em; line-height: 1; margin-bottom: 28px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 56px; }
-.footer-copy { color: #4f5e55; font-size: 14px; }
+.footer-copy { color: #4b5c47; font-size: 14px; }
 
 /* ============================================================
    SMALL SCREENS, MOTION
