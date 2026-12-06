@@ -326,6 +326,11 @@ a:focus-visible, button:focus-visible {
 .step img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 20px; margin-bottom: 16px; }
 .step h3 { font-size: 19px; letter-spacing: -0.01em; margin-bottom: 6px; }
 .step p { color: var(--ink-2); font-size: 16px; }
+.steps-text .step { background: var(--lav); border-radius: 20px; padding: 24px; }
+.posts { columns: 2 320px; column-gap: 28px; margin-top: 24px; }
+.posts figure { break-inside: avoid; margin: 0 0 28px; }
+.posts img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 12px 28px -18px rgba(0, 0, 0, .25); }
+.posts figcaption { color: var(--muted); font-size: 15px; margin-top: 10px; }
 .chart { position: relative; height: 300px; background: var(--lav); border-radius: 24px; padding: 16px 12px 8px; }
 .chart svg { position: absolute; inset: 16px 12px 8px; width: calc(100% - 24px); height: calc(100% - 24px); }
 .chart text { font-size: 13px; fill: var(--muted); font-family: var(--font); }
