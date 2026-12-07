@@ -23,7 +23,7 @@ description: A YOLO object detector that finds four rice pests in phone photos, 
     </section>
 
     <section class="wrap detail-section">
-      <h2>What it sees</h2>
+      <h2><span aria-hidden="true">🔍</span> What it sees</h2>
       <p class="detail-note">Real predictions on test photos the model never trained on. Each box carries the class and the model's confidence.</p>
       <div class="posts">
         <figure>
@@ -46,7 +46,7 @@ description: A YOLO object detector that finds four rice pests in phone photos, 
     </section>
 
     <section class="wrap detail-section">
-      <h2>How it works</h2>
+      <h2><span aria-hidden="true">⚙️</span> How it works</h2>
       <ol class="steps steps-text">
         <li class="step">
           <h3>1. Clean the photos</h3>
@@ -73,7 +73,7 @@ description: A YOLO object detector that finds four rice pests in phone photos, 
 
     <section class="wrap detail-section">
       <div class="prose">
-        <h2>Where it struggles</h2>
+        <h2><span aria-hidden="true">⚠️</span> Where it struggles</h2>
         <p>Both test misses are Brown Plant Hopper photos. In wide shots of a whole rice hill the hoppers shrink to 3–10 pixels at the training size, and adults and nymphs look alike. Nymphs also had only 10 training photos, against 66 to 73 for each larva.</p>
         <p>The test set is small too: 24 photos, one of them a nymph. 22 of 24 has a 95% interval of about 74–98%, which is why I report the 47-image validation split beside it.</p>
         <p>The next steps, in order: more nymph photos, tiled inference at full resolution so tiny hoppers become learnable, and a larger model trained on a GPU.</p>
