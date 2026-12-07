@@ -315,6 +315,8 @@ a:focus-visible, button:focus-visible {
 .detail-figure figcaption { color: var(--muted); font-size: 15px; margin-top: 12px; }
 .detail-video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 28px; background: var(--ink); }
 .detail-photo { display: block; width: 100%; height: auto; border-radius: 24px; }
+.compare { margin-top: 24px; }
+.compare .detail-figure + .detail-figure { margin-top: 32px; }
 .detail-section { padding-bottom: 72px; }
 .detail-section > h2 { font-size: clamp(28px, 3.5vw, 38px); margin-bottom: 12px; }
 .detail-note { color: var(--ink-2); max-width: 640px; margin-bottom: 20px; }

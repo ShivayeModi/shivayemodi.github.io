@@ -1,0 +1,84 @@
+---
+title: Single Image Haze Removal
+nav: projects
+description: A from-scratch Python implementation of the dark channel prior (He, Sun and Tang, CVPR 2009) that clears haze from a single photo, with an in-browser demo.
+---
+  <article>
+    <div class="wrap">
+      <a href="/projects.html" class="back-link"><span aria-hidden="true">←</span> All work</a>
+      <header class="detail-head">
+        <h1>Single Image Haze Removal</h1>
+        <p class="detail-lead">Haze washes out a photo's colour and contrast, more the farther away things are. This clears it from a single photo, using the dark channel prior from He, Sun and Tang's CVPR 2009 paper, implemented from scratch in Python.</p>
+        <ul class="tags"><li class="tag">Python</li><li class="tag">NumPy</li><li class="tag">SciPy</li><li class="tag">Pillow</li><li class="tag">Pyodide</li></ul>
+        <div class="detail-actions">
+          <a href="https://huggingface.co/spaces/Shivaye/dark-channel-dehazing" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Try it online</a>
+          <a href="https://github.com/ShivayeModi/Single-Image-haze-removal-" target="_blank" rel="noopener noreferrer" class="btn btn-soft">{% include icon-github.html %} View on GitHub</a>
+        </div>
+      </header>
+    </div>
+
+    <section class="wrap detail-section">
+      <h2>Before and after</h2>
+      <p class="detail-note">Each pair is the hazy photo on the left and the output on the right.</p>
+      <div class="compare">
+        <figure class="detail-figure">
+          <img class="detail-photo" src="/assets/img/project/haze/compare-street.webp" alt="A smoggy avenue with a man carrying pink candy floss, and the same scene dehazed with clearer colours and distant lamp posts" width="1208" height="388" loading="lazy">
+        </figure>
+        <figure class="detail-figure">
+          <img class="detail-photo" src="/assets/img/project/haze/compare-gate.webp" alt="India Gate almost hidden in haze, and the same photo dehazed with the arch and road in clear view" width="1208" height="400" loading="lazy">
+        </figure>
+        <figure class="detail-figure">
+          <img class="detail-photo" src="/assets/img/project/haze/compare-mountains.webp" alt="Green mountain ridges fading into haze, and the same view dehazed with the far ridges visible" width="1208" height="400" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap detail-section">
+      <div class="prose">
+        <h2>The idea</h2>
+        <p>A hazy photo mixes two things: light from the scene, dimmed on its way to the camera, and the bright grey of the haze itself. How much of each depends on distance, which a single photo doesn't tell you.</p>
+        <p>The dark channel prior fills that gap. Outdoors, almost any small patch of a clear photo has some pixel that is nearly black in one colour, from a shadow, a leaf or something brightly coloured. Haze lifts those dark pixels, so how bright they are shows how much haze there is.</p>
+        <p class="formula">I(x) = J(x) · t(x) + A · (1 − t(x))</p>
+        <p>Here I is the hazy photo, J the clear scene, A the colour of the haze and t how much scene light gets through.</p>
+      </div>
+    </section>
+
+    <section class="wrap detail-section">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li class="step">
+          <img src="/assets/img/project/haze/step-1-dark.webp" alt="Blocky grey image of the avenue: the dark channel, brighter where the haze is thicker" width="480" height="480" loading="lazy">
+          <h3>1. Dark channel</h3>
+          <p>The darkest colour in each 15 × 15 patch. A linear-time min filter (van Herk's) keeps it fast. Its brightest pixels give the haze colour, A.</p>
+        </li>
+        <li class="step">
+          <img src="/assets/img/project/haze/step-2-coarse.webp" alt="Blocky transmission map of the avenue, with the man and nearby objects as bright blocks" width="480" height="480" loading="lazy">
+          <h3>2. Rough transmission</h3>
+          <p>From the dark channel, an estimate of how much scene light reaches the camera. It is right on average, but blocky at the edges.</p>
+        </li>
+        <li class="step">
+          <img src="/assets/img/project/haze/step-3-refined.webp" alt="Smooth transmission map with the man's outline sharp" width="480" height="480" loading="lazy">
+          <h3>3. Soft matting</h3>
+          <p>A large sparse system, built from Levin's matting Laplacian and solved by preconditioned conjugate gradient, snaps the map to the photo's edges.</p>
+        </li>
+        <li class="step">
+          <img src="/assets/img/project/haze/step-4-radiance.webp" alt="The dehazed avenue, with clear colours on the man and the candy floss" width="480" height="480" loading="lazy">
+          <h3>4. Clear the haze</h3>
+          <p>Solving the haze equation for J gives the clear photo. The same map also gives a depth map, up to scale.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap detail-section">
+      <div class="prose">
+        <h2>Runs in the browser</h2>
+        <p>The whole method is one Python file that needs only NumPy, SciPy and Pillow, with no OpenCV. A full run on a 600 × 400 photo takes 20–25 seconds, close to the 10–20 seconds the paper reports for its C++ code.</p>
+        <p>The online demo runs that same file in your browser with Pyodide, so photos never leave your machine. It shows every stage and offers the result at full size: the map is computed small, then enlarged along the photo's edges with a guided filter.</p>
+        <p>Like the paper, it has limits. Large bright surfaces with no shadow, such as white walls or snow, break the prior and come out too dark.</p>
+        <div class="detail-actions">
+          <a href="https://huggingface.co/spaces/Shivaye/dark-channel-dehazing" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Try it online</a>
+          <a href="https://github.com/ShivayeModi/Single-Image-haze-removal-" target="_blank" rel="noopener noreferrer" class="btn btn-soft">{% include icon-github.html %} View on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </article>
