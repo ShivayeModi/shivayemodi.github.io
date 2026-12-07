@@ -18,7 +18,7 @@ description: A from-scratch Python implementation of the dark channel prior (He,
     </div>
 
     <section class="wrap detail-section">
-      <h2>Before and after</h2>
+      <h2><span aria-hidden="true">🌫️</span> Before and after</h2>
       <p class="detail-note">Each pair is the hazy photo on the left and the output on the right.</p>
       <div class="compare">
         <figure class="detail-figure">
@@ -35,7 +35,7 @@ description: A from-scratch Python implementation of the dark channel prior (He,
 
     <section class="wrap detail-section">
       <div class="prose">
-        <h2>The idea</h2>
+        <h2><span aria-hidden="true">💡</span> The idea</h2>
         <p>A hazy photo mixes two things: light from the scene, dimmed on its way to the camera, and the bright grey of the haze itself. How much of each depends on distance, which a single photo doesn't tell you.</p>
         <p>The dark channel prior fills that gap. Outdoors, almost any small patch of a clear photo has some pixel that is nearly black in one colour, from a shadow, a leaf or something brightly coloured. Haze lifts those dark pixels, so how bright they are shows how much haze there is.</p>
         <p class="formula">I(x) = J(x) · t(x) + A · (1 − t(x))</p>
@@ -44,7 +44,7 @@ description: A from-scratch Python implementation of the dark channel prior (He,
     </section>
 
     <section class="wrap detail-section">
-      <h2>How it works</h2>
+      <h2><span aria-hidden="true">⚙️</span> How it works</h2>
       <ol class="steps">
         <li class="step">
           <img src="/assets/img/project/haze/step-1-dark.webp" alt="Blocky grey image of the avenue: the dark channel, brighter where the haze is thicker" width="480" height="480" loading="lazy">
@@ -71,7 +71,7 @@ description: A from-scratch Python implementation of the dark channel prior (He,
 
     <section class="wrap detail-section">
       <div class="prose">
-        <h2>Runs in the browser</h2>
+        <h2><span aria-hidden="true">🌐</span> Runs in the browser</h2>
         <p>The whole method is one Python file that needs only NumPy, SciPy and Pillow, with no OpenCV. A full run on a 600 × 400 photo takes 20–25 seconds, close to the 10–20 seconds the paper reports for its C++ code.</p>
         <p>The online demo runs that same file in your browser with Pyodide, so photos never leave your machine. It shows every stage and offers the result at full size: the map is computed small, then enlarged along the photo's edges with a guided filter.</p>
         <p>Like the paper, it has limits. Large bright surfaces with no shadow, such as white walls or snow, break the prior and come out too dark.</p>

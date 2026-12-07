@@ -18,7 +18,7 @@ description: Measuring how fast each of 175 densely packed rings spins, from vid
         <figcaption>Eight seconds of the result. Each arrow shows which way a ring is spinning and how fast, all on one scale.</figcaption>
       </figure>
       <div class="prose">
-        <h2>The problem</h2>
+        <h2><span aria-hidden="true">❓</span> The problem</h2>
         <p>The rings are packed so densely that they hardly move from their places, but each one keeps spinning. Seen from above, a ring stands on its edge, so when it spins, the texture on its surface slides along its length.</p>
         <p>With 175 rings and 3,969 frames, following that by eye is impossible. I wanted a number for every ring in every frame, measured straight from the video.</p>
       </div>
@@ -35,7 +35,7 @@ description: Measuring how fast each of 175 densely packed rings spins, from vid
   </section>
 
   <section class="wrap detail-section">
-    <h2>How it works</h2>
+    <h2><span aria-hidden="true">⚙️</span> How it works</h2>
     <ol class="steps">
       <li class="step">
         <img src="/assets/img/project/rings/step-1-index.webp" alt="One video frame with every ring numbered, 0 to 174" width="480" height="480" loading="lazy">
@@ -66,7 +66,7 @@ description: Measuring how fast each of 175 densely packed rings spins, from vid
         <img class="detail-photo" src="/assets/img/project/rings/notes.webp" alt="Hand-written notes deriving the corners of a tilted rectangle from its centre, length, width and angle" width="1200" height="834" loading="lazy">
       </figure>
       <div class="prose">
-        <h2>The maths, by hand</h2>
+        <h2><span aria-hidden="true">✍️</span> The maths, by hand</h2>
         <p>Step 2 rests on this page from my 2021 notebook. A ring's box has centre (x₀, y₀), length a, width b and angle φ, and each corner follows from them. One corner, for example:</p>
         <p class="formula">x₁ = x₀ + (a/2) sin φ − (b/2) cos φ<br>y₁ = y₀ + (a/2) cos φ + (b/2) sin φ</p>
       </div>
@@ -74,14 +74,14 @@ description: Measuring how fast each of 175 densely packed rings spins, from vid
   </section>
 
   <section class="wrap detail-section">
-    <h2>One ring over a minute</h2>
+    <h2><span aria-hidden="true">📈</span> One ring over a minute</h2>
     <p class="detail-note">How far ring 22's texture slides in 10 frames, averaged over each second. Above and below zero are its two directions of spin.</p>
     <div class="chart" id="ring-chart" role="img" aria-label="Line chart of ring 22's shift over 66 seconds, swinging between about minus 1.3 and plus 1.4 pixels"></div>
   </section>
 
   <section class="wrap detail-section">
     <div class="prose">
-      <h2>Rebuilt in 2025</h2>
+      <h2><span aria-hidden="true">🔄</span> Rebuilt in 2025</h2>
       <p>I went back to the 2021 scripts and rebuilt them as a Python package: numbered pipeline steps, one shared module for paths, geometry and correlation, and <code>--help</code> on every script. It now runs on OpenCV 5 and NumPy 2.</p>
       <p>I checked the rebuild against the 2021 outputs. The per-frame speed tables regenerate byte for byte, and shifts recomputed from the stored strips match 100%.</p>
       <div class="detail-actions">
