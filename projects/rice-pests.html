@@ -1,0 +1,82 @@
+---
+title: Rice Pest Detection
+nav: projects
+description: A YOLO object detector that finds four rice pests in phone photos, trained on 341 hand-checked boxes. 22 of 24 test images correct, trained on a laptop CPU.
+---
+  <article>
+    <div class="wrap">
+      <a href="/projects.html" class="back-link"><span aria-hidden="true">←</span> All work</a>
+      <header class="detail-head">
+        <h1>Rice Pest Detection</h1>
+        <p class="detail-lead">An object detector that finds and boxes four rice pests in a phone photo: Brown Plant Hopper adults and nymphs, Leaf Folder larvae and Stem Borer larvae. The photos came only sorted into folders, with no boxes, so labelling them was half the work.</p>
+        <ul class="tags"><li class="tag">Python</li><li class="tag">PyTorch</li><li class="tag">Ultralytics YOLO</li><li class="tag">Grounding DINO</li><li class="tag">Pillow</li></ul>
+      </header>
+    </div>
+
+    <section class="wrap section-tight detail-section" aria-label="Key figures">
+      <ul class="stats stats-4">
+        <li><p class="stat-value">22/24</p><p class="stat-label">test images given the right pest (91.7%).</p></li>
+        <li><p class="stat-value">0.79</p><p class="stat-label">mAP@0.5 on the test set (0.84 on validation).</p></li>
+        <li><p class="stat-value">341</p><p class="stat-label">boxes, each checked by eye; 104 of them fixed by hand.</p></li>
+        <li><p class="stat-value">83 ms</p><p class="stat-label">per photo on a laptop CPU, at 640 px.</p></li>
+      </ul>
+    </section>
+
+    <section class="wrap detail-section">
+      <h2>What it sees</h2>
+      <p class="detail-note">Real predictions on test photos the model never trained on. Each box carries the class and the model's confidence.</p>
+      <div class="posts">
+        <figure>
+          <img src="/assets/img/project/rice-pests/bph-adult.webp" alt="Close-up of a rice stem crowded with brown plant hoppers, about ten of them boxed as Brown Plant Hopper Adult" width="600" height="800" loading="lazy">
+          <figcaption>Brown Plant Hopper adults: ten found on one stem.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/img/project/rice-pests/leaf-folder.webp" alt="A pale green caterpillar on a rice leaf, boxed as Leaf Folder Larvae" width="600" height="800" loading="lazy">
+          <figcaption>A Leaf Folder larva. Both larva classes scored 9 of 9 on test.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/img/project/rice-pests/bph-nymph.webp" alt="Hoppers on a dark rice stem, most boxed as Brown Plant Hopper Nimph and one as Adult" width="600" height="800" loading="lazy">
+          <figcaption>Nymphs, with one hopper called an adult. Telling the two apart is the hard part.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/img/project/rice-pests/stem-borer.webp" alt="A white larva inside a split rice stem, boxed as Stem Borer Larvae at 0.85 confidence" width="600" height="800" loading="lazy">
+          <figcaption>A Stem Borer larva inside an opened stem, at 0.85 confidence.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap detail-section">
+      <h2>How it works</h2>
+      <ol class="steps steps-text">
+        <li class="step">
+          <h3>1. Clean the photos</h3>
+          <p>About 340 phone photos are resized, renamed and split into train, validation and test with a fixed seed, so every run gets the same split.</p>
+        </li>
+        <li class="step">
+          <h3>2. Pre-label with Grounding DINO</h3>
+          <p>An open-vocabulary detector draws first boxes, prompted with each folder's pest name, so nobody starts from a blank image.</p>
+        </li>
+        <li class="step">
+          <h3>3. Check every box</h3>
+          <p>Contact sheets show every box at a glance. I fixed 104 by hand and set aside 111 photos with no usable insect, such as wide field shots.</p>
+        </li>
+        <li class="step">
+          <h3>4. Fine-tune YOLO</h3>
+          <p>A COCO-pretrained YOLO26n is fine-tuned for 30 epochs: about 1 h 50 min on a laptop CPU, at low priority so the machine stays usable.</p>
+        </li>
+        <li class="step">
+          <h3>5. Evaluate and report</h3>
+          <p>A script measures mAP, precision, recall and per-image accuracy on validation and test, and writes them all into a Word report.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap detail-section">
+      <div class="prose">
+        <h2>Where it struggles</h2>
+        <p>Both test misses are Brown Plant Hopper photos. In wide shots of a whole rice hill the hoppers shrink to 3–10 pixels at the training size, and adults and nymphs look alike. Nymphs also had only 10 training photos, against 66 to 73 for each larva.</p>
+        <p>The test set is small too: 24 photos, one of them a nymph. 22 of 24 has a 95% interval of about 74–98%, which is why I report the 47-image validation split beside it.</p>
+        <p>The next steps, in order: more nymph photos, tiled inference at full resolution so tiny hoppers become learnable, and a larger model trained on a GPU.</p>
+      </div>
+    </section>
+  </article>
