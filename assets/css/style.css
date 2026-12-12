@@ -259,6 +259,7 @@ a:focus-visible, button:focus-visible {
 .work-body { flex: 1 1 380px; min-width: 0; }
 .work-title { font-size: clamp(26px, 3vw, 34px); margin-bottom: 10px; }
 .work-row:hover .work-title { color: var(--accent); }
+.work-row-static:hover .work-title { color: inherit; }
 .work-desc { color: var(--ink-2); margin-bottom: 14px; }
 .work-arrow { font-size: 28px; color: var(--accent); transition: transform .2s; }
 .work-row:hover .work-arrow { transform: translateX(6px); }
