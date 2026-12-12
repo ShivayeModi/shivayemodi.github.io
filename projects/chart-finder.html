@@ -1,0 +1,81 @@
+---
+title: Chart Finder
+nav: projects
+description: A tiny offline Android app that replaces a paper booklet of 331 charts, with English, Hindi and typo-tolerant search and a picture of every chart cut out of booklet photos with OpenCV.
+---
+  <article>
+    <div class="wrap">
+      <a href="/projects.html" class="back-link"><span aria-hidden="true">←</span> All work</a>
+      <header class="detail-head">
+        <h1>Chart Finder</h1>
+        <p class="detail-lead">My Dad keeps 331 educational charts, each stored in a numbered bag. Finding one meant flipping through a 29-page paper booklet. Now he types a few letters or a number and the app shows the bag number, the full name and a picture of the chart.</p>
+        <ul class="tags"><li class="tag">Android</li><li class="tag">Java</li><li class="tag">JUnit</li><li class="tag">Python</li><li class="tag">OpenCV</li></ul>
+      </header>
+    </div>
+
+    <section class="wrap section-tight detail-section" aria-label="Key figures">
+      <ul class="stats stats-4">
+        <li><p class="stat-value">331</p><p class="stat-label">charts, every one with a picture.</p></li>
+        <li><p class="stat-value">0</p><p class="stat-label">permissions, libraries or internet needed.</p></li>
+        <li><p class="stat-value">57</p><p class="stat-label">unit tests, run on the real chart list.</p></li>
+        <li><p class="stat-value">7</p><p class="stat-label">closest matches when a search has a typo.</p></li>
+      </ul>
+    </section>
+
+    <section class="wrap detail-section">
+      <h2><span aria-hidden="true">🔎</span> Search the way you'd ask</h2>
+      <p class="detail-note">Results update on every key press. Screenshots of the app running on an Android emulator.</p>
+      <div class="posts phones">
+        <figure>
+          <img src="/assets/img/project/chart-finder/search-number.webp" alt="Search box with 116 typed, listing charts 116, 116 A and 116 B, all Moral Stories charts" width="540" height="1084" loading="lazy">
+          <figcaption>By number: <code>116</code> shows the exact match first, then its A and B variants.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/img/project/chart-finder/search-hindi.webp" alt="Search box with phool typed, listing four flowers charts numbered 33, 34, 34 A and 35" width="540" height="1084" loading="lazy">
+          <figcaption>In Hindi: <code>phool</code> (flower) finds the four flowers charts.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/img/project/chart-finder/search-typo.webp" alt="Search for chattis with no exact match, and closest matches listing chart 180, Visit to Chhattisgarh, first" width="540" height="1084" loading="lazy">
+          <figcaption>With a typo: <code>chattis</code> finds nothing, so “Search hard” ranks the closest spellings and Chhattisgarh comes first.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/img/project/chart-finder/chart-picture.webp" alt="Detail screen for chart 33, Flowers Chart 24 Photos (Red), showing a photo of the chart with 24 flower illustrations" width="540" height="1084" loading="lazy">
+          <figcaption>Tap a result to see the chart, so there's no doubt it's the right bag.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap detail-section">
+      <h2><span aria-hidden="true">⚙️</span> How it works</h2>
+      <ol class="steps steps-text">
+        <li class="step">
+          <h3>1. Type the booklet in</h3>
+          <p>All 331 charts live in one text file: number, name and extra search words, such as Hindi names. Where the booklet's index and its pages disagreed, the pages won.</p>
+        </li>
+        <li class="step">
+          <h3>2. Match as you type</h3>
+          <p>Numbers accept <code>7</code>, <code>07</code> or <code>116 A</code>. Names match any word or part of a word, in any order.</p>
+        </li>
+        <li class="step">
+          <h3>3. Forgive typos</h3>
+          <p>When nothing matches, Levenshtein distance over English and Hindi words ranks the 7 closest charts. <code>sfai</code> finds the cleanliness charts.</p>
+        </li>
+        <li class="step">
+          <h3>4. Cut out the pictures</h3>
+          <p>A Python script finds the 3 × 4 grid on each booklet photo with OpenCV, straightens every chart and names it from the text file.</p>
+        </li>
+        <li class="step">
+          <h3>5. Test on real data</h3>
+          <p>The search code has no Android classes, so 57 JUnit tests run on a normal JVM: no gaps or duplicates in 1–316, and every chart findable by its own name.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap detail-section">
+      <div class="prose">
+        <h2><span aria-hidden="true">⚠️</span> Limits</h2>
+        <p>The pictures come from phone photos of the booklet, not scans. Charts bent into the binding look slightly squeezed, and the tops of charts 298–301 were outside the photo, so those pictures are partial.</p>
+        <p>Adding a chart means editing the text file and rebuilding the app. For a list that changes a few times a year, that was simpler than building an editor.</p>
+      </div>
+    </section>
+  </article>
