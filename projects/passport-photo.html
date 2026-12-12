@@ -1,0 +1,102 @@
+---
+title: Passport Photo
+nav: projects
+description: An offline Android app that turns a phone photo into 35×45 mm passport photos and an A4 print sheet, with background removal benchmarked on PPM-100.
+---
+  <article>
+    <div class="wrap">
+      <a href="/projects.html" class="back-link"><span aria-hidden="true">←</span> All work</a>
+      <header class="detail-head">
+        <h1>Passport Photo</h1>
+        <p class="detail-lead">My Dad runs a shop where customers come in for passport photos. This Android app lets him take one with a phone, anywhere in the shop: it removes the background, crops the face to the right size and lays out a sheet ready to print. No green screen, no plain wall, no internet.</p>
+        <ul class="tags"><li class="tag">Kotlin</li><li class="tag">CameraX</li><li class="tag">ML Kit</li><li class="tag">Python</li><li class="tag">OpenCV</li></ul>
+      </header>
+    </div>
+
+    <section class="wrap section-tight detail-section" aria-label="Key figures">
+      <ul class="stats stats-4">
+        <li><p class="stat-value">46%</p><p class="stat-label">less jagged hair edges after the guided-filter pass.</p></li>
+        <li><p class="stat-value">0.73</p><p class="stat-label">boundary F-score at 2 px, up from 0.62.</p></li>
+        <li><p class="stat-value">98</p><p class="stat-label">portraits with ground-truth mattes used to score it.</p></li>
+        <li><p class="stat-value">300 dpi</p><p class="stat-label">output, 10 copies per A4 sheet by default (up to 30).</p></li>
+      </ul>
+    </section>
+
+    <section class="wrap detail-section">
+      <h2><span aria-hidden="true">📸</span> From any photo to a print sheet</h2>
+      <p class="detail-note">The photo below was taken outdoors, with a bridge and the sea behind. The app found the face, removed everything else and cropped it to 35×45 mm. These are screenshots of the app running on an Android emulator.</p>
+      <figure class="detail-figure detail-figure-narrow">
+        <img class="detail-photo" src="/assets/img/project/passport-photo/input.webp" alt="A smiling man sitting on a dirt bank by the sea, with a concrete bridge behind him" width="800" height="533" loading="lazy">
+        <figcaption>The photo that went in.</figcaption>
+      </figure>
+      <div class="posts phones">
+        <figure>
+          <img src="/assets/img/project/passport-photo/result-white.webp" alt="App screen showing the man's head and shoulders cropped to passport size on a white background, with background, brightness and print sheet controls below" width="540" height="1084" loading="lazy">
+          <figcaption>The result on white. The app still warns that the face was small in the original photo.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/img/project/passport-photo/result-blue.webp" alt="The same passport photo on a light blue background" width="540" height="1084" loading="lazy">
+          <figcaption>One tap changes the background to light blue or light grey.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/img/project/passport-photo/print-sheet.webp" alt="Preview of an A4 sheet with ten copies of the photo in two rows, above Save, Share and Print buttons" width="540" height="1084" loading="lazy">
+          <figcaption>The A4 sheet with cut lines. Save, share the PDF to the shop computer, or print straight from the phone.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap detail-section">
+      <h2><span aria-hidden="true">⚙️</span> How it works</h2>
+      <ol class="steps steps-text">
+        <li class="step">
+          <h3>1. Frame the shot</h3>
+          <p>A CameraX preview with an oval for the face and a line for the shoulders. A photo from the gallery works too.</p>
+        </li>
+        <li class="step">
+          <h3>2. Cut out the person</h3>
+          <p>ML Kit subject segmentation, falling back to selfie segmentation. The mask is cleaned so only the person attached to the face is kept, which drops shelves, posters and other people.</p>
+        </li>
+        <li class="step">
+          <h3>3. Smooth the edges</h3>
+          <p>The mask is predicted at about 256 px, so its edges are blocky. A colour guided filter re-fits it to the real edges in the photo, only in a band around the outline.</p>
+        </li>
+        <li class="step">
+          <h3>4. Crop to size</h3>
+          <p>Face detection gives the eyes and chin, the mask gives the top of the hair. The head is scaled to about 34 mm, centred and straightened if tilted.</p>
+        </li>
+        <li class="step">
+          <h3>5. Check and print</h3>
+          <p>Warnings for a cut-off head, a face that is too far away or off-centre. Then a 300 dpi photo and an A4 sheet as JPG and an exact-size PDF.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap detail-section">
+      <h2><span aria-hidden="true">📏</span> Measuring the edges</h2>
+      <p class="detail-note">Hair is where background removal goes wrong, and it's the first thing you notice on a printed photo. To improve it without guessing, I ported the app's pipeline to Python and scored it against hand-made ground-truth mattes from the <a href="https://github.com/ZHKKKe/PPM">PPM-100</a> dataset, counting only the area that gets printed.</p>
+      <figure class="detail-figure">
+        <img class="detail-photo" src="/assets/img/project/passport-photo.webp" alt="Three versions of a portrait of a young man with wild curly hair: the original photo, a cut-out with blocky chopped hair edges labelled Before, and a cut-out with natural wispy hair labelled After" width="1600" height="900" loading="lazy">
+        <figcaption>A PPM-100 sample: the original photo, before the guided filter, and after it.</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">Measure (98 portraits)</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+          <tbody>
+            <tr><td>Jaggedness (gradient error) ↓</td><td>5.95</td><td>3.19</td></tr>
+            <tr><td>Boundary F-score at 2 px ↑</td><td>0.62</td><td>0.73</td></tr>
+            <tr><td>Error along the hair and shoulders ↓</td><td>14.9</td><td>12.3</td></tr>
+            <tr><td>Error over the whole photo ↓</td><td>8.10</td><td>7.40</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap detail-section">
+      <div class="prose">
+        <h2><span aria-hidden="true">⚠️</span> Limits</h2>
+        <p>ML Kit's subject segmentation has no desktop version, so the benchmark scores the selfie-segmentation fallback. On a phone with the subject module installed the edges should be as good or better, but I haven't measured that.</p>
+        <p>Light still matters. A face lit from one side or a customer standing against a wall gives harder edges, so the app shows tips and warnings instead of printing a bad photo silently.</p>
+        <p>The photos on this page are samples from PPM-100, not customers.</p>
+      </div>
+    </section>
+  </article>

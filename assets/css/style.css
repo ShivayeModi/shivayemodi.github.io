@@ -259,7 +259,6 @@ a:focus-visible, button:focus-visible {
 .work-body { flex: 1 1 380px; min-width: 0; }
 .work-title { font-size: clamp(26px, 3vw, 34px); margin-bottom: 10px; }
 .work-row:hover .work-title { color: var(--accent); }
-.work-row-static:hover .work-title { color: inherit; }
 .work-desc { color: var(--ink-2); margin-bottom: 14px; }
 .work-arrow { font-size: 28px; color: var(--accent); transition: transform .2s; }
 .work-row:hover .work-arrow { transform: translateX(6px); }
@@ -337,6 +336,7 @@ a:focus-visible, button:focus-visible {
 .detail-credit { color: var(--muted); font-weight: 600; margin-top: 18px; }
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center; padding-bottom: 56px; }
 .detail-figure { margin: 0; }
+.detail-figure-narrow { max-width: 640px; margin-bottom: 32px; }
 .detail-figure figcaption { color: var(--muted); font-size: 15px; margin-top: 12px; }
 .detail-video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 28px; background: var(--ink); }
 .detail-photo { display: block; width: 100%; height: auto; border-radius: 24px; }
@@ -354,10 +354,18 @@ a:focus-visible, button:focus-visible {
 .step h3 { font-size: 19px; letter-spacing: -0.01em; margin-bottom: 6px; }
 .step p { color: var(--ink-2); font-size: 16px; }
 .steps-text .step { background: var(--lav); border-radius: 20px; padding: 24px; }
+.table-wrap { overflow-x: auto; margin-top: 28px; max-width: 720px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 17px; }
+.data-table th, .data-table td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
+.data-table th { font-weight: 700; color: var(--ink); }
+.data-table td { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.data-table td:last-child { color: var(--accent); font-weight: 700; }
 .posts { columns: 2 320px; column-gap: 28px; margin-top: 24px; }
 .posts figure { break-inside: avoid; margin: 0 0 28px; }
 .posts img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 12px 28px -18px rgba(0, 0, 0, .25); }
 .posts figcaption { color: var(--muted); font-size: 15px; margin-top: 10px; }
+.posts.phones { columns: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 28px; }
+.posts.phones figure { margin: 0; }
 .chart { position: relative; height: 300px; background: var(--lav); border-radius: 24px; padding: 16px 12px 8px; }
 .chart svg { position: absolute; inset: 16px 12px 8px; width: calc(100% - 24px); height: calc(100% - 24px); }
 .chart text { font-size: 13px; fill: var(--muted); font-family: var(--font); }
