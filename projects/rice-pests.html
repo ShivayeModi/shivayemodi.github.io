@@ -79,4 +79,12 @@ description: A YOLO object detector that finds four rice pests in phone photos, 
         <p>The next steps, in order: more nymph photos, tiled inference at full resolution so tiny hoppers become learnable, and a larger model trained on a GPU.</p>
       </div>
     </section>
+    <section class="wrap detail-section">
+      <div class="prose">
+        <h2><span aria-hidden="true">🎓</span> What I learned</h2>
+        <p>The data is most of the work. Pre-labelling with Grounding DINO saved hours, but checking every box by eye, and fixing 104 of them, is what made the model trustworthy.</p>
+        <p>Class balance shows up in the results. The weakest class, Brown Plant Hopper nymphs, was the one with only 10 training photos.</p>
+        <p>Small test sets need honest reporting. With 24 test images, giving the confidence interval and the validation numbers says more than a single accuracy figure.</p>
+      </div>
+    </section>
   </article>

@@ -81,4 +81,12 @@ description: A from-scratch Python implementation of the dark channel prior (He,
         </div>
       </div>
     </section>
+    <section class="wrap detail-section">
+      <div class="prose">
+        <h2><span aria-hidden="true">🎓</span> What I learned</h2>
+        <p>Reading a paper closely enough to rebuild it. The equations look short, but choices the paper glosses over, like patch size and how much haze to leave in, decide whether the output looks natural.</p>
+        <p>Working with large sparse systems. Soft matting is a linear system with one unknown per pixel; building it with SciPy's sparse matrices and solving it with preconditioned conjugate gradient made it practical.</p>
+        <p>Keeping dependencies small pays off. Because the method needs only NumPy, SciPy and Pillow, the same file runs unchanged in the browser through Pyodide.</p>
+      </div>
+    </section>
   </article>

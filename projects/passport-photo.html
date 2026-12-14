@@ -10,6 +10,9 @@ description: An offline Android app that turns a phone photo into 35×45 mm pass
         <h1>Passport Photo</h1>
         <p class="detail-lead">My Dad runs a shop where customers come in for passport photos. This Android app lets him take one with a phone, anywhere in the shop: it removes the background, crops the face to the right size and lays out a sheet ready to print. No green screen, no plain wall, no internet.</p>
         <ul class="tags"><li class="tag">Kotlin</li><li class="tag">CameraX</li><li class="tag">ML Kit</li><li class="tag">Python</li><li class="tag">OpenCV</li></ul>
+        <div class="detail-actions">
+          <a href="mailto:shivayemodi@gmail.com?subject=Access%20request%3A%20Passport%20Photo" class="btn btn-dark">Request access</a>
+        </div>
       </header>
     </div>
 
@@ -97,6 +100,14 @@ description: An offline Android app that turns a phone photo into 35×45 mm pass
         <p>ML Kit's subject segmentation has no desktop version, so the benchmark scores the selfie-segmentation fallback. On a phone with the subject module installed the edges should be as good or better, but I haven't measured that.</p>
         <p>Light still matters. A face lit from one side or a customer standing against a wall gives harder edges, so the app shows tips and warnings instead of printing a bad photo silently.</p>
         <p>The photos on this page are samples from PPM-100, not customers.</p>
+      </div>
+    </section>
+    <section class="wrap detail-section">
+      <div class="prose">
+        <h2><span aria-hidden="true">🎓</span> What I learned</h2>
+        <p>Measure before tuning. Hair edges looked better or worse depending on the photo; scoring against PPM-100's ground-truth mattes turned guesses into numbers and showed the guided filter was worth shipping.</p>
+        <p>Porting the pipeline to Python made experiments take seconds instead of a rebuild and install on the phone each time.</p>
+        <p>Designing for the real user: in a busy shop, clear warnings (head cut off, too far away) matter more than another percent of edge accuracy.</p>
       </div>
     </section>
   </article>
