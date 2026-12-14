@@ -41,6 +41,32 @@
     });
   }
 
+  /* Theme toggle: the theme itself is set early by head.html. */
+  var themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) {
+    var root = document.documentElement;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var apply = function (dark) {
+      if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+      themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+      if (meta) meta.setAttribute("content", dark ? "#14180f" : "#ffffff");
+    };
+    apply(root.getAttribute("data-theme") === "dark");
+    themeBtn.addEventListener("click", function () {
+      var dark = root.getAttribute("data-theme") !== "dark";
+      apply(dark);
+      try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+    });
+    // Follow system changes until the visitor picks a theme themselves.
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (err) {}
+        if (!saved) apply(e.matches);
+      });
+    }
+  }
+
   /* Gentle motion: blocks below the first screen fade up once as they come
      into view, and plain numbers count up once. Skipped entirely when the
      visitor asks for reduced motion or the browser lacks IntersectionObserver. */
