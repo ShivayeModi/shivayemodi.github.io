@@ -35,3 +35,4 @@ exclude:
   - README.md
   - LICENSE
   - website_images
+  - tools
