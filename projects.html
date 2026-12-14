@@ -7,18 +7,25 @@ description: Projects by Shivaye Modi in automation and image processing.
     <header class="page-head">
       <h1>Things I've built<span class="accent">.</span></h1>
       <p>Personal and academic projects, with the code on GitHub.</p>
+      <div class="filters" id="work-filters" role="group" aria-label="Show projects by topic" hidden>
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="android" aria-pressed="false">Android</button>
+        <button type="button" class="filter" data-filter="cv" aria-pressed="false">Computer Vision</button>
+        <button type="button" class="filter" data-filter="automation" aria-pressed="false">Automation</button>
+      </div>
+      <p class="sr-only" id="filter-status" aria-live="polite"></p>
     </header>
   </div>
 
-  <section class="wrap section section-tight" aria-labelledby="work-main">
+  <section class="wrap section section-tight work-group" aria-labelledby="work-main">
     <h2 class="sr-only" id="work-main">Personal and academic projects</h2>
 {% include work-list.html %}
   </section>
 
-  <section class="wrap section section-tight">
+  <section class="wrap section section-tight work-group">
     <h2 class="section-title">Projects that are used by my Dad a lot</h2>
     <ul class="work-list">
-      <li>
+      <li data-category="android cv">
         <a href="/projects/passport-photo.html" class="work-row">
           <img src="/assets/img/project/passport-photo.webp" srcset="/assets/img/project/passport-photo-560.webp 560w, /assets/img/project/passport-photo-1120.webp 1120w, /assets/img/project/passport-photo.webp 1600w" sizes="(max-width: 600px) calc(100vw - 40px), 280px" alt="A portrait with curly hair, cut out before and after the edge fix" width="1600" height="900" loading="lazy">
           <div class="work-body">
@@ -29,7 +36,7 @@ description: Projects by Shivaye Modi in automation and image processing.
           <span class="work-arrow" aria-hidden="true">→</span>
         </a>
       </li>
-      <li>
+      <li data-category="android">
         <a href="/projects/chart-finder.html" class="work-row">
           <img src="/assets/img/project/chart-finder.webp" srcset="/assets/img/project/chart-finder-560.webp 560w, /assets/img/project/chart-finder-1120.webp 1120w, /assets/img/project/chart-finder.webp 1600w" sizes="(max-width: 600px) calc(100vw - 40px), 280px" alt="Chart Finder on a phone, listing four flowers charts for the search flowers" width="1600" height="900" loading="lazy">
           <div class="work-body">

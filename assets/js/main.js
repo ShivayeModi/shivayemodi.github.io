@@ -67,6 +67,35 @@
     }
   }
 
+  /* Work page: filter projects by topic. The buttons stay hidden without JS. */
+  var filters = document.getElementById("work-filters");
+  if (filters) {
+    var items = document.querySelectorAll(".work-list > li[data-category]");
+    var groups = document.querySelectorAll(".work-group");
+    var status = document.getElementById("filter-status");
+    var buttons = filters.querySelectorAll("[data-filter]");
+    var show = function (topic) {
+      var count = 0;
+      Array.prototype.forEach.call(items, function (li) {
+        var match = topic === "all" || li.getAttribute("data-category").split(" ").indexOf(topic) !== -1;
+        li.hidden = !match;
+        if (match) count++;
+      });
+      // Hide a whole group (heading included) when none of its projects match.
+      Array.prototype.forEach.call(groups, function (g) {
+        g.hidden = !g.querySelector(".work-list > li:not([hidden])");
+      });
+      Array.prototype.forEach.call(buttons, function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-filter") === topic ? "true" : "false");
+      });
+      if (status) status.textContent = count + (count === 1 ? " project" : " projects") + " shown";
+    };
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.addEventListener("click", function () { show(b.getAttribute("data-filter")); });
+    });
+    filters.hidden = false;
+  }
+
   /* Gentle motion: blocks below the first screen fade up once as they come
      into view, and plain numbers count up once. Skipped entirely when the
      visitor asks for reduced motion or the browser lacks IntersectionObserver. */
