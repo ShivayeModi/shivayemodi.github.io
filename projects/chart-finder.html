@@ -10,6 +10,9 @@ description: A tiny offline Android app that replaces a paper booklet of 331 cha
         <h1>Chart Finder</h1>
         <p class="detail-lead">My Dad keeps 331 educational charts, each stored in a numbered bag. Finding one meant flipping through a 29-page paper booklet. Now he types a few letters or a number and the app shows the bag number, the full name and a picture of the chart.</p>
         <ul class="tags"><li class="tag">Android</li><li class="tag">Java</li><li class="tag">JUnit</li><li class="tag">Python</li><li class="tag">OpenCV</li></ul>
+        <div class="detail-actions">
+          <a href="mailto:shivayemodi@gmail.com?subject=Access%20request%3A%20Chart%20Finder" class="btn btn-dark">Request access</a>
+        </div>
       </header>
     </div>
 
@@ -76,6 +79,14 @@ description: A tiny offline Android app that replaces a paper booklet of 331 cha
         <h2><span aria-hidden="true">⚠️</span> Limits</h2>
         <p>The pictures come from phone photos of the booklet, not scans. Charts bent into the binding look slightly squeezed, and the tops of charts 298–301 were outside the photo, so those pictures are partial.</p>
         <p>Adding a chart means editing the text file and rebuilding the app. For a list that changes a few times a year, that was simpler than building an editor.</p>
+      </div>
+    </section>
+    <section class="wrap detail-section">
+      <div class="prose">
+        <h2><span aria-hidden="true">🎓</span> What I learned</h2>
+        <p>The simplest thing that works is often the best. A text file and a list screen, with no database, no permissions and no internet, replaced the booklet completely.</p>
+        <p>Search should match how people actually type: numbers with or without a leading zero, Hindi words in Latin letters, and typos.</p>
+        <p>Keeping the search code free of Android classes meant 57 tests run on a normal JVM in seconds, checking the real chart list on every build.</p>
       </div>
     </section>
   </article>
