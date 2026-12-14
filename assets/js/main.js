@@ -79,12 +79,20 @@
     var suffix = m[2] || "";
     var final = el.textContent;
     var start = null;
-    el.setAttribute("aria-label", final.trim());
+    // Screen readers get the final value once; the moving digits are hidden from them.
+    var spoken = document.createElement("span");
+    spoken.className = "sr-only";
+    spoken.textContent = final.trim();
+    var shown = document.createElement("span");
+    shown.setAttribute("aria-hidden", "true");
+    el.textContent = "";
+    el.appendChild(spoken);
+    el.appendChild(shown);
     var tick = function (now) {
       if (start === null) start = now;
       var t = Math.min((now - start) / 1000, 1);
       var v = Math.round(target * (1 - Math.pow(1 - t, 3)));
-      el.textContent = t < 1 ? v.toLocaleString("en-US") + suffix : final;
+      shown.textContent = t < 1 ? v.toLocaleString("en-US") + suffix : final.trim();
       if (t < 1) window.requestAnimationFrame(tick);
     };
     window.requestAnimationFrame(tick);
