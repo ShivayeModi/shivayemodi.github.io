@@ -38,3 +38,15 @@ jobs:
           htmlproofer ./_site
           --disable-external
           --checks Links,Images,Scripts
+
+      # Audits every built page for accessibility, best practices, SEO and
+      # performance. Thresholds live in lighthouserc.json: accessibility,
+      # best practices and SEO fail the check, performance only warns
+      # (CI runners are too noisy for hard speed limits). Each report is
+      # uploaded and linked in the step's log.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Lighthouse CI
+        run: npx --yes @lhci/cli@0.14.x autorun
