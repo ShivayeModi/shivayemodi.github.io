@@ -1,0 +1,25 @@
+{%- comment -%}
+  Describes a project page to search engines as a piece of software, on top of
+  the generic WebPage data from jekyll-seo-tag. Driven by `schema:` in front matter.
+{%- endcomment -%}
+{%- if page.schema -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": {{ page.schema.type | jsonify }},
+    "name": {{ page.title | jsonify }},
+    "description": {{ page.description | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    "image": {{ page.image | absolute_url | jsonify }},
+    "author": { "@type": "Person", "name": {{ site.author | jsonify }}, "url": {{ site.url | jsonify }} },
+    "keywords": {{ page.schema.keywords | jsonify }}
+    {%- if page.schema.repo %},
+    "codeRepository": {{ page.schema.repo | jsonify }}{% endif %}
+    {%- if page.schema.language %},
+    "programmingLanguage": {{ page.schema.language | jsonify }}{% endif %}
+    {%- if page.schema.os %},
+    "operatingSystem": {{ page.schema.os | jsonify }},
+    "applicationCategory": {{ page.schema.category | jsonify }}{% endif %}
+  }
+  </script>
+{%- endif -%}
